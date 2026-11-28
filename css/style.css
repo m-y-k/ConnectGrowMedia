@@ -1549,6 +1549,7 @@ ul  { list-style: none; }
   .about-split { width: 100%; min-height: auto; }
   .about-video-col { height: 240px; }
   .about-content-col { padding: 28px 18px; }
+  .about-content-col .btn { display: none; }
   .about-checklist { margin: 1rem 0; gap: 0.45rem; }
   .about-mini-stats { gap: 8px; padding: 12px 0; margin-top: 0.8rem; }
   .mini-stat strong { font-size: 1.15rem; }
@@ -1557,25 +1558,42 @@ ul  { list-style: none; }
   /* What We Do — horizontal scrollable & auto-scroll */
   .services-defs-grid {
     display: flex;
+    align-items: stretch;
     width: 100%;
     min-width: 0;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     gap: 14px;
     margin-top: 1.5rem;
-    padding-bottom: 6px;
+    padding: 4px 2px 12px;
     scrollbar-width: none;
   }
   .services-defs-grid::-webkit-scrollbar { display: none; }
-  .service-def-card { min-width: 85%; flex-shrink: 0; scroll-snap-align: start; }
-  .sdef-img-wrap { height: 150px; }
-  .sdef-body { padding: 16px; }
-  .sdef-body p { font-size: 0.84rem; margin-bottom: 10px; }
+  .service-def-card {
+    min-width: 86%;
+    flex-shrink: 0;
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
+    border-radius: 16px;
+    box-shadow: 0 4px 18px rgba(17,17,24,0.06);
+  }
+  .sdef-img-wrap { height: 156px; flex-shrink: 0; }
+  .sdef-body {
+    padding: 18px 16px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+  .sdef-body h3 { font-size: 1rem; margin-bottom: 6px; }
+  .sdef-body p { font-size: 0.83rem; line-height: 1.58; margin-bottom: 12px; flex: 1; }
+  .sdef-read-more { margin-top: auto; }
 
   /* Why Choose Us — block parent so grid doesn't expand, 2 steps visible & auto-scroll */
   .why-split { display: block; min-height: auto; }
   .why-left-panel { padding: 32px 18px; }
   .why-left-sub { display: none; }
+  .why-left-panel .btn { display: none; }
   .why-panel-stats {
     flex-direction: row;
     justify-content: space-between;
@@ -1618,6 +1636,7 @@ ul  { list-style: none; }
   .inf-info { padding: 10px 12px; }
   .inf-info h4 { font-size: 0.84rem; }
   .inf-niche { font-size: 0.7rem; }
+  .influencers-section .center-btn { display: none; }
 
   /* Case Studies — full container width with overlay arrows */
   .campaigns-slider-wrap { position: relative; gap: 0; }
@@ -1666,11 +1685,13 @@ ul  { list-style: none; }
   /* Client Love — 1 review at a time, auto-scrolled & scrollable */
   .testi-carousel-wrap {
     display: flex;
+    align-items: stretch;
     width: 100%;
     min-width: 0;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     gap: 14px;
+    padding: 4px 2px 12px;
     scrollbar-width: none;
   }
   .testi-carousel-wrap::-webkit-scrollbar { display: none; }
@@ -1680,16 +1701,30 @@ ul  { list-style: none; }
   .testi-featured,
   .testimonial-card {
     min-width: 100%;
+    width: 100%;
     flex-shrink: 0;
     scroll-snap-align: start;
-    padding: 22px 18px;
+    padding: 24px 20px;
+    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 4px 18px rgba(17,17,24,0.06);
   }
-  .testi-featured-quote { font-size: 2.8rem; margin-bottom: 0.5rem; }
-  .testi-featured p { font-size: 0.9rem; margin-bottom: 1rem; }
+  .testi-featured-quote { font-size: 2.4rem; line-height: 0.8; margin-bottom: 0.75rem; }
+  .testi-featured p,
+  .testimonial-card p { font-size: 0.9rem; line-height: 1.65; margin-bottom: 1.1rem; flex: 1; }
+  .testi-author {
+    margin-top: auto;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+  }
+  .testi-featured .testi-author { border-top-color: rgba(255,255,255,0.12); }
 
   /* FAQ, Contact, Footer — compact mobile */
-  .faq-img-wrap { display: none; }
-  .faq-layout { gap: 24px; }
+  .faq-left { display: none; }
+  .faq-layout { grid-template-columns: 1fr; gap: 0; }
+  .faq-item:first-child .faq-q { padding-top: 4px; }
   .contact-grid { gap: 28px; }
   .contact-form { padding: 22px 18px; }
   .footer { padding: 40px 0 0; }
