@@ -249,6 +249,8 @@
 
 /* ── Fade-in on scroll (subtle) ──────────────────────────── */
 (function () {
+  if (window.innerWidth <= 768) return;
+
   const els = document.querySelectorAll(
     '.service-block, .why-list-item, .process-step, .influencer-card, .campaign-card, .testimonial-card, .testi-featured, .platform-card'
   );

@@ -35,7 +35,7 @@
   --font-body:  'DM Sans', system-ui, sans-serif;
 }
 
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; overflow-x: hidden; }
 
 body {
   font-family: var(--font-body);
@@ -1493,11 +1493,14 @@ ul  { list-style: none; }
 }
 
 @media (max-width: 768px) {
-  .nav-links { display: none; flex-direction: column; position: absolute; top: 68px; left: 0; right: 0; background: white; border-bottom: 1px solid var(--border); padding: 16px 28px; gap: 4px; }
+  .container { padding: 0 18px; }
+  .nav-container { padding: 0 18px; }
+  .nav-links { display: none; flex-direction: column; position: absolute; top: 68px; left: 0; right: 0; background: white; border-bottom: 1px solid var(--border); padding: 16px 20px; gap: 4px; box-shadow: 0 10px 30px rgba(17,17,24,0.08); }
   .nav-links.open { display: flex; }
   .hamburger { display: flex; }
 
   /* Shorter overall vertical spacing on mobile */
+  .services-section,
   .services-defs-section,
   .influencers-section,
   .campaigns-section,
@@ -1506,18 +1509,22 @@ ul  { list-style: none; }
   .platforms-section,
   .testimonials-section,
   .faq-section,
-  .contact-section { padding: 52px 0; }
-  .section-header.center { margin-bottom: 1.6rem; }
-  .section-title { font-size: 1.6rem; }
+  .contact-section { padding: 48px 0; }
+  .section-header.center { margin-bottom: 1.5rem; }
+  .section-title { font-size: 1.55rem; }
+  .section-desc { font-size: 0.9rem; }
 
-  /* Hero — manage floating bubbles & compact stats */
-  .hero { min-height: auto; padding: 92px 18px 40px; }
-  .hero-title { font-size: 2.15rem; }
-  .hero-subtitle { font-size: 0.92rem; margin-bottom: 1.4rem; }
+  /* Hero — manage floating bubbles cleanly above content & compact stats */
+  .hero { min-height: auto; padding: 142px 16px 36px; }
+  .hero-eyebrow { font-size: 0.62rem; letter-spacing: 0.1em; padding: 4px 12px; margin-bottom: 0.9rem; }
+  .hero-title { font-size: 2.1rem; margin-bottom: 0.9rem; }
+  .hero-subtitle { font-size: 0.9rem; margin-bottom: 1.25rem; line-height: 1.6; }
+  .hero-actions { margin-bottom: 1.5rem; gap: 10px; }
+  .hero-actions .btn { padding: 11px 18px; font-size: 0.84rem; }
   .b2, .b4, .b5, .b6 { display: none; }
-  .b1 { width: 56px; height: 56px; top: 76px; left: 10px; }
-  .b3 { width: 60px; height: 60px; top: 76px; right: 10px; }
-  .bubble-stat { font-size: 0.58rem; padding: 1px 6px; }
+  .b1 { width: 54px; height: 54px; top: 74px; left: 16px; }
+  .b3 { width: 58px; height: 58px; top: 74px; right: 16px; }
+  .bubble-stat { font-size: 0.56rem; padding: 1px 6px; }
 
   .hero-stats {
     display: grid;
@@ -1525,37 +1532,49 @@ ul  { list-style: none; }
     gap: 4px;
     padding: 10px 8px;
     width: 100%;
-    margin-top: 1.5rem;
+    margin-top: 0;
   }
   .stat { flex: none; padding: 4px 2px; }
-  .stat strong { font-size: 1.05rem; margin-bottom: 1px; }
-  .stat span { font-size: 0.6rem; line-height: 1.2; display: block; }
+  .stat strong { font-size: 1rem; margin-bottom: 2px; }
+  .stat span { font-size: 0.58rem; line-height: 1.2; display: block; }
   .stat-divider { display: none; }
 
-  /* About compact stats */
-  .about-video-col { height: 260px; }
-  .about-content-col { padding: 32px 20px; }
-  .about-mini-stats { gap: 8px; padding: 12px 0; margin-top: 1.2rem; }
+  /* Marquee — stack label cleanly on mobile */
+  .marquee-section { flex-direction: column; gap: 8px; padding: 14px 0; }
+  .marquee-label { padding-left: 0; font-size: 0.65rem; }
+  .marquee-track { gap: 28px; }
+
+  /* About — prevent 90vh stretch & compact stats */
+  .about-section { min-height: auto; display: block; }
+  .about-split { width: 100%; min-height: auto; }
+  .about-video-col { height: 240px; }
+  .about-content-col { padding: 28px 18px; }
+  .about-checklist { margin: 1rem 0; gap: 0.45rem; }
+  .about-mini-stats { gap: 8px; padding: 12px 0; margin-top: 0.8rem; }
   .mini-stat strong { font-size: 1.15rem; }
-  .mini-stat span { font-size: 0.62rem; }
+  .mini-stat span { font-size: 0.65rem; }
 
   /* What We Do — horizontal scrollable & auto-scroll */
   .services-defs-grid {
     display: flex;
+    width: 100%;
+    min-width: 0;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     gap: 14px;
+    margin-top: 1.5rem;
     padding-bottom: 6px;
     scrollbar-width: none;
   }
   .services-defs-grid::-webkit-scrollbar { display: none; }
-  .service-def-card { min-width: 84%; flex-shrink: 0; scroll-snap-align: start; }
+  .service-def-card { min-width: 85%; flex-shrink: 0; scroll-snap-align: start; }
   .sdef-img-wrap { height: 150px; }
   .sdef-body { padding: 16px; }
   .sdef-body p { font-size: 0.84rem; margin-bottom: 10px; }
 
-  /* Why Choose Us — compact header + 2 steps visible & auto-scroll */
-  .why-left-panel { padding: 36px 20px; }
+  /* Why Choose Us — block parent so grid doesn't expand, 2 steps visible & auto-scroll */
+  .why-split { display: block; min-height: auto; }
+  .why-left-panel { padding: 32px 18px; }
   .why-left-sub { display: none; }
   .why-panel-stats {
     flex-direction: row;
@@ -1567,12 +1586,14 @@ ul  { list-style: none; }
   .wp-stat span { font-size: 0.6rem; }
   .why-right-grid {
     display: flex;
+    width: 100%;
+    min-width: 0;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     gap: 10px;
     background: var(--bg2);
     border-left: none;
-    padding: 16px;
+    padding: 16px 18px;
     scrollbar-width: none;
   }
   .why-right-grid::-webkit-scrollbar { display: none; }
@@ -1584,31 +1605,47 @@ ul  { list-style: none; }
     border: 1px solid var(--border);
     border-radius: 12px;
   }
-  .wr-num { font-size: 1.5rem; margin-bottom: 0.45rem; }
+  .wr-num { font-size: 1.45rem; margin-bottom: 0.45rem; }
   .why-reason-card h3 { font-size: 0.86rem; margin-bottom: 0.35rem; }
   .why-reason-card p { font-size: 0.76rem; line-height: 1.48; }
 
   /* Creator Network — 2 cards per line */
+  .filter-tabs { gap: 6px; margin-bottom: 1.4rem; }
+  .filter-btn { padding: 6px 12px; font-size: 0.75rem; }
   .influencers-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
-  .inf-img-wrap { height: 165px; }
+  .inf-img-wrap { height: 160px; }
+  .inf-overlay { font-size: 0.68rem; padding: 3px 8px; bottom: 8px; left: 8px; }
   .inf-info { padding: 10px 12px; }
-  .inf-info h4 { font-size: 0.85rem; }
-  .inf-niche { font-size: 0.72rem; }
+  .inf-info h4 { font-size: 0.84rem; }
+  .inf-niche { font-size: 0.7rem; }
 
-  /* Case Studies — clean compact mobile card */
-  .campaigns-slider-wrap { gap: 6px; }
-  .camp-arrow { width: 32px; height: 32px; font-size: 0.75rem; }
-  .campaign-card { min-width: 100%; border-radius: 16px; min-height: auto; }
+  /* Case Studies — full container width with overlay arrows */
+  .campaigns-slider-wrap { position: relative; gap: 0; }
+  .campaigns-slider-viewport { width: 100%; }
+  .camp-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 10;
+    width: 32px;
+    height: 32px;
+    font-size: 0.72rem;
+    background: rgba(255,255,255,0.92);
+    box-shadow: 0 2px 10px rgba(17,17,24,0.14);
+  }
+  .camp-prev { left: 8px; }
+  .camp-next { right: 8px; }
+  .campaign-card { min-width: 100%; width: 100%; border-radius: 16px; min-height: auto; }
   .camp-left { padding: 20px 18px 14px; }
   .camp-brand { font-size: 1.55rem; }
   .camp-niche-tag { font-size: 0.64rem; margin-bottom: 0.6rem; }
   .camp-desc { font-size: 0.84rem; line-height: 1.55; margin-bottom: 1rem; }
   .camp-metrics { gap: 8px; flex-wrap: nowrap; }
-  .camp-metric-box { padding: 10px 8px; min-width: 0; flex: 1; text-align: center; }
-  .cmb-label { font-size: 0.58rem; margin-bottom: 4px; }
-  .cmb-value { font-size: 1.15rem; }
+  .camp-metric-box { padding: 9px 6px; min-width: 0; flex: 1; text-align: center; }
+  .cmb-label { font-size: 0.56rem; margin-bottom: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cmb-value { font-size: 1.05rem; }
   .camp-right { padding: 0 18px 18px; height: auto; }
-  .camp-right img { height: 180px; }
+  .camp-right img { height: 185px; }
 
   /* Know More — hide image, stats, and quote box */
   .im-visual,
@@ -1629,6 +1666,8 @@ ul  { list-style: none; }
   /* Client Love — 1 review at a time, auto-scrolled & scrollable */
   .testi-carousel-wrap {
     display: flex;
+    width: 100%;
+    min-width: 0;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     gap: 14px;
@@ -1643,19 +1682,26 @@ ul  { list-style: none; }
     min-width: 100%;
     flex-shrink: 0;
     scroll-snap-align: start;
-    padding: 24px 20px;
+    padding: 22px 18px;
   }
-  .testi-featured-quote { font-size: 3rem; margin-bottom: 0.6rem; }
-  .testi-featured p { font-size: 0.92rem; margin-bottom: 1rem; }
+  .testi-featured-quote { font-size: 2.8rem; margin-bottom: 0.5rem; }
+  .testi-featured p { font-size: 0.9rem; margin-bottom: 1rem; }
 
+  /* FAQ, Contact, Footer — compact mobile */
+  .faq-img-wrap { display: none; }
+  .faq-layout { gap: 24px; }
+  .contact-grid { gap: 28px; }
+  .contact-form { padding: 22px 18px; }
+  .footer { padding: 40px 0 0; }
+  .footer-top { gap: 28px; padding-bottom: 28px; }
   .footer-links { grid-template-columns: 1fr 1fr; }
   .form-row { grid-template-columns: 1fr; }
 
-  .process-section .container { padding: 0 20px; }
+  .process-section .container { padding: 0 18px; }
 }
 
 @media (max-width: 480px) {
   .influencers-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
-  .hero-actions { flex-direction: column; align-items: center; }
-  .footer-links { grid-template-columns: 1fr; }
+  .hero-actions { flex-direction: row; flex-wrap: wrap; justify-content: center; }
+  .footer-links { grid-template-columns: 1fr 1fr; }
 }
