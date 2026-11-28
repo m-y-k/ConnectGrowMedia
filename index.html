@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="css/style.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
 </head>
 <body>
@@ -99,8 +99,8 @@
         <div class="about-video-wrap">
           <div class="video-frame">
             <video autoplay muted loop playsinline class="about-video" id="heroVideo">
-              <source src="video/brozmedia.mp4" type="video/mp4" />
-              <source src="video/brozmedia.webm" type="video/webm" />
+              <source src="video/cgm.mp4" type="video/mp4" />
+              <source src="video/cgm.webm" type="video/webm" />
               <!-- Fallback image if video unavailable -->
               <img src="https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=800&h=500&fit=crop" alt="Influencer Marketing" />
             </video>
@@ -236,7 +236,7 @@
     </div>
   </section>
 
-  <!-- ───────────── CAMPAIGNS (Brand x CGM) ───────────── -->
+  <!-- ───────────── CAMPAIGNS SLIDER (Brand x CGM) ───────────── -->
   <section class="campaigns-section" id="campaigns">
     <div class="container">
       <div class="section-header center">
@@ -244,78 +244,107 @@
         <h2 class="section-title">Campaigns That <span class="gradient-text">Made Headlines</span></h2>
         <p class="section-desc">Real brands. Real influencers. Real results.</p>
       </div>
-      <div class="campaigns-grid">
+      <!-- Slider wrapper -->
+      <div class="campaigns-slider-wrap">
+        <button class="camp-arrow camp-prev" id="campPrev" aria-label="Previous"><i class="fa-solid fa-chevron-left"></i></button>
+        <div class="campaigns-slider-viewport">
+          <div class="campaigns-slider" id="campaignsSlider">
 
-        <div class="campaign-card large">
-          <div class="campaign-img">
-            <img src="https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=800&h=500&fit=crop" alt="Campaign" />
-            <div class="campaign-badge"><span class="brand-logo">Nykaa</span> × <span class="agency-logo">CGM</span></div>
-          </div>
-          <div class="campaign-details">
-            <span class="campaign-niche">Beauty · Instagram · 45 Creators</span>
-            <h3>Nykaa Summer Glow Campaign</h3>
-            <p>Drove 4.2M organic impressions and 3x ROAS through curated beauty influencer stories and reels.</p>
-            <div class="campaign-metrics">
-              <div class="metric"><strong>4.2M</strong><span>Impressions</span></div>
-              <div class="metric"><strong>3x</strong><span>ROAS</span></div>
-              <div class="metric"><strong>12%</strong><span>Eng. Rate</span></div>
+            <div class="campaign-card">
+              <div class="campaign-img">
+                <img src="https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=600&h=340&fit=crop" alt="Campaign" />
+                <div class="campaign-badge"><span class="brand-logo">Nykaa</span> × <span class="agency-logo">CGM</span></div>
+              </div>
+              <div class="campaign-details">
+                <span class="campaign-niche">Beauty · Instagram · 45 Creators</span>
+                <h3>Nykaa Summer Glow Campaign</h3>
+                <p>Drove 4.2M organic impressions and 3x ROAS through curated beauty influencer stories and reels.</p>
+                <div class="campaign-metrics">
+                  <div class="metric"><strong>4.2M</strong><span>Impressions</span></div>
+                  <div class="metric"><strong>3x</strong><span>ROAS</span></div>
+                  <div class="metric"><strong>12%</strong><span>Eng. Rate</span></div>
+                </div>
+              </div>
             </div>
+
+            <div class="campaign-card">
+              <div class="campaign-img">
+                <img src="https://images.unsplash.com/photo-1593642632559-0c6d3fc62b89?w=600&h=340&fit=crop" alt="Campaign" />
+                <div class="campaign-badge"><span class="brand-logo">boAt</span> × <span class="agency-logo">CGM</span></div>
+              </div>
+              <div class="campaign-details">
+                <span class="campaign-niche">Tech · YouTube · 20 Creators</span>
+                <h3>boAt Rockerz Launch</h3>
+                <p>YouTube unboxings + Instagram reels generating 1.8M views in 72 hours.</p>
+                <div class="campaign-metrics">
+                  <div class="metric"><strong>1.8M</strong><span>Views</span></div>
+                  <div class="metric"><strong>72hr</strong><span>Turnaround</span></div>
+                  <div class="metric"><strong>2.4x</strong><span>ROAS</span></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="campaign-card">
+              <div class="campaign-img">
+                <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=600&h=340&fit=crop" alt="Campaign" />
+                <div class="campaign-badge"><span class="brand-logo">Mamaearth</span> × <span class="agency-logo">CGM</span></div>
+              </div>
+              <div class="campaign-details">
+                <span class="campaign-niche">Beauty · Multi-platform · 100+ Creators</span>
+                <h3>Mamaearth #NaturalGlow</h3>
+                <p>Pan-India micro-influencer blitz across 15 languages with 100+ regional creators.</p>
+                <div class="campaign-metrics">
+                  <div class="metric"><strong>8M+</strong><span>Reach</span></div>
+                  <div class="metric"><strong>100+</strong><span>Creators</span></div>
+                  <div class="metric"><strong>9%</strong><span>Eng. Rate</span></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="campaign-card">
+              <div class="campaign-img">
+                <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=600&h=340&fit=crop" alt="Campaign" />
+                <div class="campaign-badge"><span class="brand-logo">Puma</span> × <span class="agency-logo">CGM</span></div>
+              </div>
+              <div class="campaign-details">
+                <span class="campaign-niche">Fitness · Instagram · Celebrity + Micro</span>
+                <h3>Puma Run India Campaign</h3>
+                <p>Mixed celebrity + micro-influencer strategy for Puma's India running campaign.</p>
+                <div class="campaign-metrics">
+                  <div class="metric"><strong>6.5M</strong><span>Reach</span></div>
+                  <div class="metric"><strong>45K</strong><span>Clicks</span></div>
+                  <div class="metric"><strong>5x</strong><span>ROAS</span></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="campaign-card">
+              <div class="campaign-img">
+                <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=600&h=340&fit=crop" alt="Campaign" />
+                <div class="campaign-badge"><span class="brand-logo">Myntra</span> × <span class="agency-logo">CGM</span></div>
+              </div>
+              <div class="campaign-details">
+                <span class="campaign-niche">Fashion · Instagram + YouTube · 60 Creators</span>
+                <h3>Myntra End of Reason Sale</h3>
+                <p>Fashion influencer wave built to peak exactly at sale launch — 60 creators posting in 24-hour windows.</p>
+                <div class="campaign-metrics">
+                  <div class="metric"><strong>11M</strong><span>Reach</span></div>
+                  <div class="metric"><strong>60</strong><span>Creators</span></div>
+                  <div class="metric"><strong>7x</strong><span>ROAS</span></div>
+                </div>
+              </div>
+            </div>
+
           </div>
         </div>
-
-        <div class="campaign-card">
-          <div class="campaign-img">
-            <img src="https://images.unsplash.com/photo-1593642632559-0c6d3fc62b89?w=600&h=400&fit=crop" alt="Campaign" />
-            <div class="campaign-badge"><span class="brand-logo">boAt</span> × <span class="agency-logo">CGM</span></div>
-          </div>
-          <div class="campaign-details">
-            <span class="campaign-niche">Tech · YouTube · 20 Creators</span>
-            <h3>boAt Rockerz Launch</h3>
-            <p>YouTube unboxings + Instagram reels generating 1.8M views in 72 hours.</p>
-            <div class="campaign-metrics">
-              <div class="metric"><strong>1.8M</strong><span>Views</span></div>
-              <div class="metric"><strong>72hr</strong><span>Turnaround</span></div>
-            </div>
-          </div>
-        </div>
-
-        <div class="campaign-card">
-          <div class="campaign-img">
-            <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=600&h=400&fit=crop" alt="Campaign" />
-            <div class="campaign-badge"><span class="brand-logo">Mamaearth</span> × <span class="agency-logo">CGM</span></div>
-          </div>
-          <div class="campaign-details">
-            <span class="campaign-niche">Beauty · Multi-platform · 100+ Creators</span>
-            <h3>Mamaearth #NaturalGlow</h3>
-            <p>Pan-India micro-influencer blitz across 15 languages with 100+ regional creators.</p>
-            <div class="campaign-metrics">
-              <div class="metric"><strong>8M+</strong><span>Reach</span></div>
-              <div class="metric"><strong>100+</strong><span>Creators</span></div>
-            </div>
-          </div>
-        </div>
-
-        <div class="campaign-card">
-          <div class="campaign-img">
-            <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=600&h=400&fit=crop" alt="Campaign" />
-            <div class="campaign-badge"><span class="brand-logo">Puma</span> × <span class="agency-logo">CGM</span></div>
-          </div>
-          <div class="campaign-details">
-            <span class="campaign-niche">Fitness · Instagram · Celebrity + Micro</span>
-            <h3>Puma Run India Campaign</h3>
-            <p>Mixed celebrity + micro-influencer strategy for Puma's India running campaign.</p>
-            <div class="campaign-metrics">
-              <div class="metric"><strong>6.5M</strong><span>Reach</span></div>
-              <div class="metric"><strong>45K</strong><span>Clicks</span></div>
-            </div>
-          </div>
-        </div>
-
+        <button class="camp-arrow camp-next" id="campNext" aria-label="Next"><i class="fa-solid fa-chevron-right"></i></button>
       </div>
+      <!-- Slider dots -->
+      <div class="camp-dots" id="campDots"></div>
     </div>
   </section>
 
-  <!-- ───────────── WHY US (like brozmedia) ───────────── -->
+  <!-- ───────────── WHY US ───────────── -->
   <section class="why-us-section" id="why-us">
     <div class="why-us-bg"></div>
     <div class="container">
@@ -477,7 +506,7 @@
     </div>
   </section>
 
-  <!-- ───────────── FAQ (like brozmedia) ───────────── -->
+  <!-- ───────────── FAQ ───────────── -->
   <section class="faq-section" id="faq">
     <div class="container">
       <div class="faq-layout">
