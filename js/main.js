@@ -19,17 +19,22 @@
 (function () {
   const hamburger = document.getElementById('hamburger');
   const navLinks  = document.getElementById('navLinks');
+  const navbar    = document.getElementById('navbar');
   if (!hamburger || !navLinks) return;
 
   hamburger.addEventListener('click', () => {
     navLinks.classList.toggle('open');
     const isOpen = navLinks.classList.contains('open');
+    if (navbar) navbar.classList.toggle('menu-open', isOpen);
     hamburger.setAttribute('aria-expanded', isOpen);
   });
 
   // Close on link click
   navLinks.querySelectorAll('a').forEach(a => {
-    a.addEventListener('click', () => navLinks.classList.remove('open'));
+    a.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      if (navbar) navbar.classList.remove('menu-open');
+    });
   });
 })();
 
