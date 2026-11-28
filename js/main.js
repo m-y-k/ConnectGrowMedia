@@ -66,61 +66,46 @@
   const cards = Array.from(slider.querySelectorAll('.campaign-card'));
   if (!cards.length) return;
 
-  // Determine how many cards visible at once
-  const getVisible = () => window.innerWidth <= 768 ? 1 : window.innerWidth <= 1024 ? 2 : 3;
-
+  const total = cards.length;
   let current = 0;
-  let visible = getVisible();
-  const total  = cards.length;
+  let autoTimer;
 
-  // Build dots
-  const rebuildDots = () => {
+  const buildDots = () => {
     if (!dotsWrap) return;
     dotsWrap.innerHTML = '';
-    const max = Math.ceil(total / visible);
-    for (let i = 0; i < max; i++) {
+    for (let i = 0; i < total; i++) {
       const d = document.createElement('div');
       d.className = 'camp-dot' + (i === 0 ? ' active' : '');
-      d.addEventListener('click', () => goTo(i * visible));
+      d.addEventListener('click', () => { goTo(i); startAuto(); });
       dotsWrap.appendChild(d);
     }
   };
 
   const updateDots = () => {
     if (!dotsWrap) return;
-    const dots = dotsWrap.querySelectorAll('.camp-dot');
-    const page = Math.floor(current / visible);
-    dots.forEach((d, i) => d.classList.toggle('active', i === page));
+    dotsWrap.querySelectorAll('.camp-dot').forEach((d, i) => d.classList.toggle('active', i === current));
   };
 
   const goTo = (index) => {
-    const max = total - visible;
-    current = Math.max(0, Math.min(index, max));
-    const cardWidth = cards[0].offsetWidth + 20; // gap = 20px
-    slider.style.transform = `translateX(-${current * cardWidth}px)`;
+    current = ((index % total) + total) % total;
+    slider.style.transform = `translateX(-${current * cards[0].offsetWidth}px)`;
     updateDots();
   };
 
-  prevBtn && prevBtn.addEventListener('click', () => goTo(current - visible));
-  nextBtn && nextBtn.addEventListener('click', () => goTo(current + visible));
-
-  // Auto-advance
-  let autoTimer = setInterval(() => goTo(current + visible < total - visible ? current + visible : 0), 5000);
-  [prevBtn, nextBtn].forEach(b => b && b.addEventListener('click', () => {
+  const startAuto = () => {
     clearInterval(autoTimer);
-    autoTimer = setInterval(() => goTo(current + visible < total - visible ? current + visible : 0), 5000);
-  }));
+    autoTimer = setInterval(() => goTo(current + 1), 5000);
+  };
 
-  // Recalculate on resize
+  prevBtn && prevBtn.addEventListener('click', () => { goTo(current - 1); startAuto(); });
+  nextBtn && nextBtn.addEventListener('click', () => { goTo(current + 1); startAuto(); });
+
   window.addEventListener('resize', () => {
-    visible  = getVisible();
-    current  = 0;
-    slider.style.transform = 'translateX(0)';
-    rebuildDots();
-    updateDots();
+    slider.style.transform = `translateX(-${current * cards[0].offsetWidth}px)`;
   });
 
-  rebuildDots();
+  buildDots();
+  startAuto();
 })();
 
 /* ── Influencer filter tabs ──────────────────────────────── */
