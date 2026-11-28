@@ -270,3 +270,49 @@
     observer.observe(el);
   });
 })();
+
+/* ── Mobile auto-scroll carousels ────────────────────────── */
+(function () {
+  function initMobileAutoScroll(containerSel, itemSel, stepItems, intervalMs) {
+    const wrap = document.querySelector(containerSel);
+    if (!wrap) return;
+
+    let timer = null;
+    let paused = false;
+
+    const tick = () => {
+      if (paused || window.innerWidth > 768) return;
+      const items = wrap.querySelectorAll(itemSel);
+      if (!items.length) return;
+
+      const style = getComputedStyle(wrap);
+      const gap = parseFloat(style.columnGap || style.gap) || 0;
+      const stepPx = (items[0].getBoundingClientRect().width + gap) * stepItems;
+      const maxScroll = wrap.scrollWidth - wrap.clientWidth;
+
+      if (maxScroll <= 4) return;
+      if (wrap.scrollLeft + 8 >= maxScroll) {
+        wrap.scrollTo({ left: 0, behavior: 'smooth' });
+      } else {
+        wrap.scrollBy({ left: stepPx, behavior: 'smooth' });
+      }
+    };
+
+    const start = () => {
+      clearInterval(timer);
+      timer = setInterval(tick, intervalMs);
+    };
+
+    wrap.addEventListener('touchstart', () => { paused = true; clearInterval(timer); }, { passive: true });
+    wrap.addEventListener('touchend', () => {
+      paused = false;
+      start();
+    }, { passive: true });
+
+    start();
+  }
+
+  initMobileAutoScroll('.services-defs-grid', '.service-def-card', 1, 3500);
+  initMobileAutoScroll('.why-right-grid', '.why-reason-card', 2, 3500);
+  initMobileAutoScroll('#testiCarousel', '.testi-featured, .testimonial-card', 1, 4000);
+})();
