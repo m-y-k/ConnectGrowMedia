@@ -4,6 +4,60 @@
 
 'use strict';
 
+/* ── Hero 3-Slide Showcase ───────────────────────────────── */
+(function () {
+  const slider   = document.getElementById('heroSlider');
+  const prevBtn  = document.getElementById('heroPrev');
+  const nextBtn  = document.getElementById('heroNext');
+  const dotsWrap = document.getElementById('heroDots');
+  if (!slider) return;
+
+  const slides = Array.from(slider.querySelectorAll('.hero-slide'));
+  if (!slides.length) return;
+
+  let current = 0;
+  let timer = null;
+  const total = slides.length;
+
+  const buildDots = () => {
+    if (!dotsWrap) return;
+    dotsWrap.innerHTML = '';
+    for (let i = 0; i < total; i++) {
+      const d = document.createElement('div');
+      d.className = 'hero-dot' + (i === 0 ? ' active' : '');
+      d.addEventListener('click', () => { goTo(i); startAuto(); });
+      dotsWrap.appendChild(d);
+    }
+  };
+
+  const goTo = (index) => {
+    current = ((index % total) + total) % total;
+    slider.style.transform = `translateX(-${current * 100}%)`;
+    if (dotsWrap) {
+      dotsWrap.querySelectorAll('.hero-dot').forEach((d, i) => d.classList.toggle('active', i === current));
+    }
+  };
+
+  const startAuto = () => {
+    clearInterval(timer);
+    timer = setInterval(() => goTo(current + 1), 5500);
+  };
+
+  prevBtn && prevBtn.addEventListener('click', () => { goTo(current - 1); startAuto(); });
+  nextBtn && nextBtn.addEventListener('click', () => { goTo(current + 1); startAuto(); });
+
+  let touchStartX = 0;
+  slider.addEventListener('touchstart', (e) => { touchStartX = e.touches[0].clientX; clearInterval(timer); }, { passive: true });
+  slider.addEventListener('touchend', (e) => {
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    if (Math.abs(dx) > 40) goTo(dx < 0 ? current + 1 : current - 1);
+    startAuto();
+  }, { passive: true });
+
+  buildDots();
+  startAuto();
+})();
+
 /* ── Navbar scroll state ─────────────────────────────────── */
 (function () {
   const navbar = document.getElementById('navbar');
