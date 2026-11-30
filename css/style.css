@@ -165,9 +165,10 @@ ul  { list-style: none; }
 }
 .logo-text {
   font-family: var(--font-head);
-  font-size: 1.05rem;
+  font-size: 1.5rem;
   font-weight: 800;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
+  line-height: 1;
 }
 .logo-connect { color: var(--text); }
 .logo-grow    { color: var(--primary); }
@@ -288,17 +289,13 @@ ul  { list-style: none; }
 }
 
 .hero-eyebrow {
-  display: inline-block;
+  display: block;
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--primary);
-  margin-bottom: 1.2rem;
-  background: var(--primary-light);
-  border: 1px solid rgba(255,77,0,0.18);
-  border-radius: 100px;
-  padding: 5px 16px;
+  margin-bottom: 1.1rem;
 }
 
 .hero-title {
@@ -485,18 +482,14 @@ ul  { list-style: none; }
   border-top: 1px solid var(--border);
 }
 
-/* Section tag pill (used in services + campaigns) */
+/* Section eyebrow label (used in services + campaigns) */
 .section-tag {
-  display: inline-block;
-  font-size: 0.7rem;
+  display: block;
+  font-size: 0.72rem;
   font-weight: 700;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--primary);
-  background: var(--primary-light);
-  border: 1px solid rgba(255,77,0,0.18);
-  border-radius: 100px;
-  padding: 5px 14px;
   margin-bottom: 0.9rem;
 }
 
@@ -1496,7 +1489,7 @@ ul  { list-style: none; }
   .container { padding: 0 18px; }
   .nav-container { height: 60px; padding: 0 18px; }
   .logo-img { width: 36px; height: 36px; }
-  .logo-text { font-size: 0.98rem; }
+  .logo-text { font-size: 1.28rem; }
   .navbar.menu-open {
     background: rgba(255,255,255,0.98);
     backdrop-filter: blur(14px);
@@ -1784,9 +1777,11 @@ ul  { list-style: none; }
   .testi-featured .testi-author { border-top-color: rgba(255,255,255,0.12); }
 
   /* FAQ, Contact, Footer — compact mobile */
-  .faq-left { display: none; }
+  .faq-left { margin-bottom: 1.25rem; }
+  .faq-left p,
+  .faq-left .btn,
+  .faq-img-wrap { display: none; }
   .faq-layout { grid-template-columns: 1fr; gap: 0; }
-  .faq-item:first-child .faq-q { padding-top: 4px; }
   .contact-grid { gap: 28px; }
   .contact-form { padding: 22px 18px; }
   .footer { padding: 40px 0 0; }
