@@ -171,6 +171,8 @@
 (function () {
   const filterBtns = document.querySelectorAll('.filter-btn');
   const cards      = document.querySelectorAll('.influencer-card');
+  const grid       = document.getElementById('influencerGrid');
+  const seeMoreBtn = document.getElementById('infSeeMore');
   if (!filterBtns.length) return;
 
   filterBtns.forEach(btn => {
@@ -183,6 +185,17 @@
         const show = filter === 'all' || card.dataset.cat === filter;
         card.style.display = show ? '' : 'none';
       });
+
+      if (grid && seeMoreBtn) {
+        if (filter === 'all') {
+          grid.classList.remove('expanded');
+          seeMoreBtn.textContent = 'See More';
+          seeMoreBtn.style.display = '';
+        } else {
+          grid.classList.add('expanded');
+          seeMoreBtn.style.display = 'none';
+        }
+      }
     });
   });
 })();
@@ -373,7 +386,17 @@
     start();
   }
 
-  initMobileAutoScroll('.services-defs-grid', '.service-def-card', 1, 3500);
-  initMobileAutoScroll('.why-right-grid', '.why-reason-card', 2, 3500);
   initMobileAutoScroll('#testiCarousel', '.testi-featured, .testimonial-card', 1, 4000);
+})();
+
+/* ── Mobile Creators See More toggle ─────────────────────── */
+(function () {
+  const btn  = document.getElementById('infSeeMore');
+  const grid = document.getElementById('influencerGrid');
+  if (!btn || !grid) return;
+
+  btn.addEventListener('click', () => {
+    const expanded = grid.classList.toggle('expanded');
+    btn.textContent = expanded ? 'Show Less' : 'See More';
+  });
 })();
