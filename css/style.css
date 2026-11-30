@@ -231,6 +231,7 @@ ul  { list-style: none; }
   position: relative;
   width: 100%;
   overflow: hidden;
+  transition: height 0.35s ease;
 }
 .hero-slider {
   display: flex;
@@ -1729,33 +1730,39 @@ ul  { list-style: none; }
   .section-title { font-size: 1.55rem; }
   .section-desc { font-size: 0.9rem; }
 
-  /* Hero — 3-slide mobile view */
-  .hero { padding: 76px 0 24px; }
-  .hero-slide { padding: 14px 18px 36px; }
-  .hero-slide-inner { gap: 22px; }
+  /* Hero — 3-slide mobile view (no void space) */
+  .hero { padding: 72px 0 18px; }
+  .hero-slider { align-items: flex-start; }
+  .hero-slide { padding: 10px 18px 26px; }
+  .hero-slide-inner { gap: 16px; min-height: auto; }
   .hero-eyebrow { display: none; }
-  .hero-title { font-size: 1.85rem; margin-bottom: 0.7rem; }
-  .hero-subtitle { font-size: 0.88rem; margin-bottom: 1.1rem; line-height: 1.55; }
-  .hero-actions { margin-bottom: 0.4rem; gap: 12px; justify-content: center; }
+  .hero-title { font-size: 1.8rem; margin-bottom: 0.65rem; }
+  .hero-subtitle { font-size: 0.86rem; margin-bottom: 1rem; line-height: 1.52; }
+  .hero-supporting { font-size: 0.78rem; margin-top: -0.5rem; margin-bottom: 1rem; }
+  .hero-actions { margin-bottom: 0.25rem; gap: 12px; justify-content: center; }
   .hero-actions .btn { padding: 9px 16px; font-size: 0.78rem; border-radius: 100px; }
   .hero-arrow { display: none; }
-  .hero-collage { max-width: 310px; gap: 8px; transform: rotate(-6deg) scale(0.95); }
-  .collage-card { height: 92px; border-width: 2px; }
-  .collage-card span { font-size: 0.55rem; padding: 2px 6px; }
-  .creator-orbit { width: 264px; height: 264px; }
-  .orbit-ring.r1 { width: 176px; height: 176px; }
-  .orbit-ring.r2 { width: 244px; height: 244px; }
-  .orbit-center { width: 112px; height: 112px; border-width: 3px; }
+  .hero-dots { bottom: 4px; }
+  .hero-collage { max-width: 340px; gap: 10px; transform: rotate(-3deg); margin: 4px auto 0; }
+  .collage-card { height: 114px; border-width: 2px; }
+  .collage-card span { padding: 4px 6px; }
+  .collage-card span strong { font-size: 0.62rem; }
+  .collage-card span small { font-size: 0.5rem; }
+  .creator-orbit { width: 224px; height: 224px; }
+  .orbit-ring.r1 { width: 150px; height: 150px; }
+  .orbit-ring.r2 { width: 208px; height: 208px; }
+  .orbit-center { width: 96px; height: 96px; border-width: 3px; }
   .bubble { border-width: 2px; }
-  .ob1, .ob2, .ob3, .ob4, .ob5, .ob6 { width: 48px; height: 48px; }
-  .ob1 { top: 4px; left: 26px; }
-  .ob2 { top: 8px; right: 16px; }
-  .ob3 { top: 105px; left: 0; }
-  .ob4 { bottom: 16px; left: 30px; }
-  .ob5 { bottom: 6px; right: 34px; }
-  .ob6 { top: 115px; right: 0; }
-  .bubble-stat { font-size: 0.5rem; padding: 1px 5px; }
-  .hero-meme-stage { width: 240px; height: 240px; }
+  .ob1, .ob2, .ob3, .ob4, .ob5, .ob6 { width: 42px; height: 42px; }
+  .ob1 { top: 4px; left: 22px; }
+  .ob2 { top: 8px; right: 14px; }
+  .ob3 { top: 90px; left: 0; }
+  .ob4 { bottom: 14px; left: 24px; }
+  .ob5 { bottom: 4px; right: 28px; }
+  .ob6 { top: 96px; right: 0; }
+  .bubble-stat { font-size: 0.48rem; padding: 1px 4px; }
+  .orbit-caption { font-size: 0.7rem; }
+  .hero-meme-stage { width: 285px; height: 285px; padding: 0; }
   .hero-stats-wrap { padding: 0 18px; margin-top: 6px; }
 
   .hero-stats {

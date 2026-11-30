@@ -7,6 +7,7 @@
 /* ── Hero 3-Slide Showcase ───────────────────────────────── */
 (function () {
   const slider   = document.getElementById('heroSlider');
+  const wrap     = slider ? slider.parentElement : null;
   const prevBtn  = document.getElementById('heroPrev');
   const nextBtn  = document.getElementById('heroNext');
   const dotsWrap = document.getElementById('heroDots');
@@ -18,6 +19,15 @@
   let current = 0;
   let timer = null;
   const total = slides.length;
+
+  const syncHeight = () => {
+    if (!wrap) return;
+    if (window.innerWidth <= 768) {
+      wrap.style.height = slides[current].offsetHeight + 'px';
+    } else {
+      wrap.style.height = '';
+    }
+  };
 
   const buildDots = () => {
     if (!dotsWrap) return;
@@ -36,6 +46,7 @@
     if (dotsWrap) {
       dotsWrap.querySelectorAll('.hero-dot').forEach((d, i) => d.classList.toggle('active', i === current));
     }
+    syncHeight();
   };
 
   const startAuto = () => {
@@ -54,7 +65,11 @@
     startAuto();
   }, { passive: true });
 
+  window.addEventListener('resize', syncHeight);
+  window.addEventListener('load', syncHeight);
+
   buildDots();
+  syncHeight();
   startAuto();
 })();
 
