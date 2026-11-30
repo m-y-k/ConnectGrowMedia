@@ -308,29 +308,52 @@
   });
 })();
 
-/* ── Contact form submission (placeholder) ───────────────── */
+/* ── Contact form submission (Web3Forms) ─────────────────── */
 (function () {
   const form = document.getElementById('contactForm');
   if (!form) return;
 
-  form.addEventListener('submit', (e) => {
+  form.addEventListener('submit', async (e) => {
     e.preventDefault();
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      return;
+    }
+
     const btn = form.querySelector('button[type="submit"]');
     const orig = btn.textContent;
     btn.textContent = 'Sending...';
     btn.disabled = true;
 
-    // Simulate async
-    setTimeout(() => {
-      btn.textContent = 'Message Sent!';
-      btn.style.background = '#16a34a';
-      setTimeout(() => {
-        btn.textContent = orig;
-        btn.style.background = '';
-        btn.disabled = false;
+    try {
+      const res = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        body: new FormData(form),
+      });
+      const data = await res.json();
+
+      if (res.ok && data.success) {
+        btn.textContent = 'Message Sent!';
+        btn.style.background = '#16a34a';
+        btn.style.borderColor = '#16a34a';
         form.reset();
-      }, 3000);
-    }, 1200);
+      } else {
+        btn.textContent = 'Failed — Try Again';
+        btn.style.background = '#dc2626';
+        btn.style.borderColor = '#dc2626';
+      }
+    } catch {
+      btn.textContent = 'Network Error — Retry';
+      btn.style.background = '#dc2626';
+      btn.style.borderColor = '#dc2626';
+    }
+
+    setTimeout(() => {
+      btn.textContent = orig;
+      btn.style.background = '';
+      btn.style.borderColor = '';
+      btn.disabled = false;
+    }, 3500);
   });
 })();
 
