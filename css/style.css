@@ -305,11 +305,11 @@ ul  { list-style: none; }
 /* Slide 1: Tilted Campaign Collage */
 .hero-collage {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 12px;
   width: 100%;
-  max-width: 520px;
-  transform: rotate(-12deg) scale(1.04);
+  max-width: 470px;
+  transform: rotate(-7deg);
 }
 .collage-card {
   position: relative;
@@ -317,7 +317,7 @@ ul  { list-style: none; }
   overflow: hidden;
   border: 3px solid #ffffff;
   box-shadow: 0 10px 26px rgba(17,17,24,0.14);
-  height: 132px;
+  aspect-ratio: 3 / 2;
   background: #111118;
 }
 .collage-card img {
@@ -330,15 +330,14 @@ ul  { list-style: none; }
   position: absolute;
   bottom: 6px;
   left: 6px;
-  right: 6px;
   background: rgba(17,17,24,0.82);
   backdrop-filter: blur(4px);
   color: #ffffff;
-  padding: 5px 8px;
-  border-radius: 8px;
+  padding: 4px 8px;
+  border-radius: 7px;
   display: flex;
   flex-direction: column;
-  line-height: 1.2;
+  line-height: 1.15;
 }
 .collage-card span strong {
   font-size: 0.68rem;
@@ -1743,11 +1742,11 @@ ul  { list-style: none; }
   .hero-actions .btn { padding: 9px 16px; font-size: 0.78rem; border-radius: 100px; }
   .hero-arrow { display: none; }
   .hero-dots { bottom: 4px; }
-  .hero-collage { max-width: 340px; gap: 10px; transform: rotate(-3deg); margin: 4px auto 0; }
-  .collage-card { height: 114px; border-width: 2px; }
-  .collage-card span { padding: 4px 6px; }
-  .collage-card span strong { font-size: 0.62rem; }
-  .collage-card span small { font-size: 0.5rem; }
+  .hero-collage { grid-template-columns: repeat(2, 1fr); max-width: 340px; gap: 10px; transform: rotate(-2deg); margin: 4px auto 0; }
+  .collage-card { aspect-ratio: 3 / 2; height: auto; border-width: 2px; }
+  .collage-card span { padding: 3px 6px; bottom: 5px; left: 5px; }
+  .collage-card span strong { font-size: 0.6rem; }
+  .collage-card span small { font-size: 0.48rem; }
   .creator-orbit { width: 224px; height: 224px; }
   .orbit-ring.r1 { width: 150px; height: 150px; }
   .orbit-ring.r2 { width: 208px; height: 208px; }
