@@ -160,11 +160,12 @@ ul  { list-style: none; }
   gap: 10px;
   flex-shrink: 0;
 }
-.logo-svg {
+.logo-img {
   width: 44px;
-  height: 40px;
+  height: 44px;
+  object-fit: contain;
+  border-radius: 50%;
   flex-shrink: 0;
-  display: block;
 }
 .logo-text {
   font-family: var(--font-head);
@@ -1084,6 +1085,37 @@ ul  { list-style: none; }
   box-shadow: 0 12px 32px rgba(17,17,24,0.12);
 }
 
+/* Brand-matched Case Study card themes */
+.campaign-card:nth-child(1) {
+  background: linear-gradient(135deg, #fff6fa 0%, #ffe6f0 100%);
+  border-color: rgba(232,0,113,0.15);
+}
+.campaign-card:nth-child(1) .camp-brand { color: #D80069; }
+
+.campaign-card:nth-child(2) {
+  background: linear-gradient(135deg, #fff5f5 0%, #ffe3e6 100%);
+  border-color: rgba(229,25,55,0.15);
+}
+.campaign-card:nth-child(2) .camp-brand { color: #CC142F; }
+
+.campaign-card:nth-child(3) {
+  background: linear-gradient(135deg, #f4fbf0 0%, #e3f5da 100%);
+  border-color: rgba(107,191,59,0.20);
+}
+.campaign-card:nth-child(3) .camp-brand { color: #3D8B1A; }
+
+.campaign-card:nth-child(4) {
+  background: linear-gradient(135deg, #fff6f3 0%, #ffe5dc 100%);
+  border-color: rgba(217,43,43,0.15);
+}
+.campaign-card:nth-child(4) .camp-brand { color: #C92222; }
+
+.campaign-card:nth-child(5) {
+  background: linear-gradient(135deg, #fff6f0 0%, #ffe6eb 100%);
+  border-color: rgba(255,63,108,0.16);
+}
+.campaign-card:nth-child(5) .camp-brand { color: #E83061; }
+
 .camp-arrow {
   width: 44px;
   height: 44px;
@@ -1404,15 +1436,21 @@ ul  { list-style: none; }
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.35rem;
   flex-shrink: 0;
-  border: 2px solid rgba(15,18,71,0.08);
+  border: 1px solid var(--border);
+  box-shadow: 0 2px 8px rgba(15,18,71,0.08);
+  overflow: hidden;
+}
+.testi-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
 }
 .testi-featured .testi-avatar {
   width: 50px;
   height: 50px;
-  font-size: 1.55rem;
-  border-color: rgba(255,255,255,0.2);
+  border-color: rgba(255,255,255,0.22);
 }
 .testi-author strong {
   display: block;
@@ -1428,6 +1466,34 @@ ul  { list-style: none; }
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 20px;
+}
+
+/* Brand-tinted Client Love cards */
+.testi-featured {
+  background: linear-gradient(145deg, #2b0922 0%, #150c36 100%);
+  border: 1px solid rgba(232,0,113,0.28);
+}
+.testi-featured .testi-featured-quote { color: #FF4D94; }
+
+.testi-stack .testimonial-card:nth-child(1) {
+  background: linear-gradient(135deg, #fffaf5 0%, #ffefe0 100%);
+  border-color: rgba(252,128,25,0.22);
+}
+.testi-stack .testimonial-card:nth-child(2) {
+  background: linear-gradient(135deg, #f5fbf2 0%, #e5f5dc 100%);
+  border-color: rgba(128,195,66,0.25);
+}
+.testi-secondary .testimonial-card:nth-child(1) {
+  background: linear-gradient(135deg, #fff5f6 0%, #ffe6e9 100%);
+  border-color: rgba(229,25,55,0.18);
+}
+.testi-secondary .testimonial-card:nth-child(2) {
+  background: linear-gradient(135deg, #fff5f8 0%, #ffe8ef 100%);
+  border-color: rgba(255,63,108,0.20);
+}
+.testi-secondary .testimonial-card:nth-child(3) {
+  background: linear-gradient(135deg, #f3f7fc 0%, #e5eefb 100%);
+  border-color: rgba(15,18,71,0.14);
 }
 
 /* ══════════════════════════════════════════════
@@ -1694,7 +1760,7 @@ ul  { list-style: none; }
 @media (max-width: 768px) {
   .container { padding: 0 18px; }
   .nav-container { height: 60px; padding: 0 18px; }
-  .logo-svg { width: 36px; height: 32px; }
+  .logo-img { width: 36px; height: 36px; }
   .logo-text { font-size: 1.28rem; }
   .navbar.menu-open {
     background: rgba(255,255,255,0.98);
