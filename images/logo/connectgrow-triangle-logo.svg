@@ -5,8 +5,8 @@
     </clipPath>
   </defs>
 
-  <!-- Back overlapping translucent triangle (Golden Yellow) -->
-  <path d="M36 24C36 19.6 40.8 16.9 44.6 19.2L79.6 40.2C83.1 42.4 83.1 47.6 79.6 49.8L44.6 70.8C40.8 73.1 36 70.4 36 66V24Z" fill="#F5B800" fill-opacity="0.72" stroke="#E5A800" stroke-width="2.6" stroke-linejoin="round"/>
+  <!-- Back overlapping translucent triangle (uniform offset hugging front triangle) -->
+  <path d="M10 11C10 6.2 15.2 3.2 19.4 5.7L64.4 32.2C68.4 34.6 68.4 40.4 64.4 42.8L19.4 69.3C15.2 71.8 10 68.8 10 64V11Z" transform="translate(5, 7)" fill="#F5B800" fill-opacity="0.78" stroke="#E5A800" stroke-width="2.4" stroke-linejoin="round"/>
 
   <!-- Front rounded triangle with globe & colorful figures clipped inside -->
   <g clip-path="url(#frontTriangleClip)">

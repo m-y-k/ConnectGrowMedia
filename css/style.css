@@ -890,6 +890,7 @@ ul  { list-style: none; }
    INFLUENCER GRID
 ══════════════════════════════════════════════ */
 .influencers-section {
+  display: none !important;
   padding: 100px 0;
   background: var(--bg);
 }.filter-tabs {
