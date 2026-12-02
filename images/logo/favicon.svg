@@ -1,0 +1,32 @@
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <clipPath id="roundClip">
+      <circle cx="32" cy="32" r="31"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#roundClip)">
+    <circle cx="32" cy="32" r="31" fill="#FFFFFF"/>
+    <!-- Globe grid lines -->
+    <g stroke="#C5CAD3" stroke-width="2" fill="none">
+      <ellipse cx="32" cy="32" rx="13" ry="29"/>
+      <ellipse cx="32" cy="32" rx="23" ry="29"/>
+      <line x1="2" y1="20" x2="62" y2="20"/>
+      <line x1="2" y1="32" x2="62" y2="32"/>
+      <line x1="2" y1="44" x2="62" y2="44"/>
+    </g>
+    <!-- Colorful globe dots -->
+    <circle cx="36" cy="11" r="4.2" fill="#F59E0B"/>
+    <circle cx="26" cy="17" r="3" fill="#84CC16"/>
+    <circle cx="34" cy="22" r="2.5" fill="#1D8FE1"/>
+    <circle cx="29" cy="30" r="2.7" fill="#16A34A"/>
+    <!-- Yellow figure (left) -->
+    <circle cx="17" cy="22" r="5" fill="#F5B800"/>
+    <path d="M4 14C8 20 9 30 18 32C23 33 25 29 27 32C24 41 16 48 4 52V14Z" fill="#F5B800"/>
+    <!-- Blue figure (right) -->
+    <circle cx="47" cy="24" r="5" fill="#1D8FE1"/>
+    <path d="M60 15C56 23 54 32 45 33C40 33.5 38 30 35 33C39 41 48 46 60 49V15Z" fill="#1D8FE1"/>
+    <!-- Red figure (bottom) -->
+    <circle cx="32" cy="46" r="4.6" fill="#D91E2A"/>
+    <path d="M18 63C20 52 26 52 32 55C38 52 44 52 46 63H18Z" fill="#D91E2A"/>
+  </g>
+</svg>

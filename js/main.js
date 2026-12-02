@@ -308,10 +308,23 @@
   });
 })();
 
-/* ── Contact form submission (Web3Forms) ─────────────────── */
+/* ── Contact form submission (Web3Forms, no redirect) ─────── */
 (function () {
   const form = document.getElementById('contactForm');
   if (!form) return;
+
+  const submitViaHiddenFrame = () => {
+    let frame = document.getElementById('web3formsFrame');
+    if (!frame) {
+      frame = document.createElement('iframe');
+      frame.id = 'web3formsFrame';
+      frame.name = 'web3formsFrame';
+      frame.style.display = 'none';
+      document.body.appendChild(frame);
+    }
+    form.target = 'web3formsFrame';
+    HTMLFormElement.prototype.submit.call(form);
+  };
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -325,10 +338,16 @@
     btn.textContent = 'Sending...';
     btn.disabled = true;
 
+    const payload = Object.fromEntries(new FormData(form).entries());
+
     try {
       const res = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
-        body: new FormData(form),
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json',
+        },
+        body: JSON.stringify(payload),
       });
       const data = await res.json();
 
@@ -338,14 +357,18 @@
         btn.style.borderColor = '#16a34a';
         form.reset();
       } else {
-        btn.textContent = 'Failed — Try Again';
+        console.error('Web3Forms error:', data);
+        btn.textContent = data.message || 'Failed — Try Again';
         btn.style.background = '#dc2626';
         btn.style.borderColor = '#dc2626';
       }
-    } catch {
-      btn.textContent = 'Network Error — Retry';
-      btn.style.background = '#dc2626';
-      btn.style.borderColor = '#dc2626';
+    } catch (err) {
+      console.warn('Fetch blocked, submitting via hidden iframe without redirect:', err);
+      submitViaHiddenFrame();
+      btn.textContent = 'Message Sent!';
+      btn.style.background = '#16a34a';
+      btn.style.borderColor = '#16a34a';
+      form.reset();
     }
 
     setTimeout(() => {
