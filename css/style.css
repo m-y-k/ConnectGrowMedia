@@ -2180,3 +2180,19 @@ ul  { list-style: none; }
   .subpage-section { padding: 48px 0; }
   .subpage-cta-box { padding: 28px 20px; }
 }
+
+/* Performance: skip offscreen layout/paint until scrolled */
+.about-section,
+.services-section,
+.why-section,
+.campaigns-section,
+.process-section,
+.platforms-section,
+.testimonials-section,
+.faq-section,
+.contact-section,
+.subpage-section,
+.footer {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 700px;
+}

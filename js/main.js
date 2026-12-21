@@ -461,3 +461,10 @@
     btn.textContent = expanded ? 'Show Less' : 'See More';
   });
 })();
+
+// Register lightweight Service Worker for fast repeat loads
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('/sw.js').catch(function () {});
+  });
+}
