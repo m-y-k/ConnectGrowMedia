@@ -160,7 +160,13 @@
     dotsWrap.querySelectorAll('.camp-dot').forEach((d, i) => d.classList.toggle('active', i === current));
   };
 
+  const isDesktopGrid = () => window.innerWidth > 900;
+
   const goTo = (index) => {
+    if (isDesktopGrid()) {
+      slider.style.transform = 'none';
+      return;
+    }
     current = ((index % total) + total) % total;
     slider.style.transform = `translateX(-${current * cards[0].offsetWidth}px)`;
     updateDots();
@@ -168,6 +174,7 @@
 
   const startAuto = () => {
     clearInterval(autoTimer);
+    if (isDesktopGrid()) return;
     autoTimer = setInterval(() => goTo(current + 1), 5000);
   };
 
@@ -175,7 +182,13 @@
   nextBtn && nextBtn.addEventListener('click', () => { goTo(current + 1); startAuto(); });
 
   window.addEventListener('resize', () => {
-    slider.style.transform = `translateX(-${current * cards[0].offsetWidth}px)`;
+    if (isDesktopGrid()) {
+      slider.style.transform = 'none';
+      clearInterval(autoTimer);
+    } else {
+      slider.style.transform = `translateX(-${current * cards[0].offsetWidth}px)`;
+      startAuto();
+    }
   });
 
   buildDots();

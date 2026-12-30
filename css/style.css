@@ -2196,3 +2196,128 @@ ul  { list-style: none; }
   content-visibility: auto;
   contain-intrinsic-size: 1px 700px;
 }
+
+/* Desktop Bento Showcase for Brand Case Studies (all 5 cards in one screen) */
+@media (min-width: 901px) {
+  .campaigns-section {
+    padding: 68px 0;
+  }
+  .campaigns-section .section-header {
+    margin-bottom: 2rem;
+  }
+  .campaigns-slider-wrap {
+    display: block;
+  }
+  .campaigns-slider-viewport {
+    overflow: visible;
+  }
+  .campaigns-slider {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 18px;
+    transform: none !important;
+  }
+  .camp-arrow,
+  .camp-dots {
+    display: none;
+  }
+  .campaign-card {
+    min-width: 0;
+    width: 100%;
+    min-height: 0;
+    border-radius: 18px;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+  }
+  .campaign-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 18px 40px rgba(17, 17, 24, 0.12);
+  }
+  .campaign-card .camp-right img {
+    transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .campaign-card:hover .camp-right img {
+    transform: scale(1.04);
+  }
+
+  /* Top Row: 2 featured horizontal cards (Nykaa & boAt) */
+  .campaign-card:nth-child(1),
+  .campaign-card:nth-child(2) {
+    grid-column: span 3;
+    grid-template-columns: 1.08fr 0.92fr;
+  }
+  .campaign-card:nth-child(1) .camp-left,
+  .campaign-card:nth-child(2) .camp-left {
+    padding: 24px 18px 24px 26px;
+  }
+  .campaign-card:nth-child(1) .camp-right,
+  .campaign-card:nth-child(2) .camp-right {
+    padding: 18px 20px 18px 6px;
+  }
+  .campaign-card:nth-child(1) .camp-right img,
+  .campaign-card:nth-child(2) .camp-right img {
+    height: 215px;
+  }
+
+  /* Bottom Row: 3 vertical cards (Mamaearth, Puma, Myntra) */
+  .campaign-card:nth-child(3),
+  .campaign-card:nth-child(4),
+  .campaign-card:nth-child(5) {
+    grid-column: span 2;
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+  .campaign-card:nth-child(3) .camp-right,
+  .campaign-card:nth-child(4) .camp-right,
+  .campaign-card:nth-child(5) .camp-right {
+    padding: 14px 14px 0;
+  }
+  .campaign-card:nth-child(3) .camp-right img,
+  .campaign-card:nth-child(4) .camp-right img,
+  .campaign-card:nth-child(5) .camp-right img {
+    height: 150px;
+  }
+  .campaign-card:nth-child(3) .camp-left,
+  .campaign-card:nth-child(4) .camp-left,
+  .campaign-card:nth-child(5) .camp-left {
+    padding: 16px 20px 20px;
+    flex: 1;
+    justify-content: space-between;
+  }
+
+  /* Compact, punchy Bento typography & metrics */
+  .camp-brand {
+    font-size: 1.55rem;
+  }
+  .camp-niche-tag {
+    font-size: 0.66rem;
+    margin-bottom: 0.55rem;
+  }
+  .camp-desc {
+    font-size: 0.83rem;
+    line-height: 1.52;
+    margin-bottom: 1rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .camp-metrics {
+    gap: 8px;
+    flex-wrap: nowrap;
+  }
+  .camp-metric-box {
+    padding: 9px 10px;
+    min-width: 0;
+    flex: 1;
+    text-align: center;
+    border-radius: 10px;
+  }
+  .cmb-label {
+    font-size: 0.6rem;
+    margin-bottom: 3px;
+  }
+  .cmb-value {
+    font-size: 1.2rem;
+  }
+}
