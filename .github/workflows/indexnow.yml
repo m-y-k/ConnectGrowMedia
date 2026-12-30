@@ -1,0 +1,32 @@
+name: IndexNow URL Submission
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  submit-indexnow:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Wait for GitHub Pages deployment
+        run: sleep 60
+
+      - name: Submit URLs to IndexNow
+        run: |
+          curl -sS -X POST "https://api.indexnow.org/indexnow" \
+            -H "Content-Type: application/json; charset=utf-8" \
+            -d '{
+              "host": "connectgrowmedia.in",
+              "key": "73ed9566fff64a23a83cf1da7ee8071b",
+              "keyLocation": "https://connectgrowmedia.in/73ed9566fff64a23a83cf1da7ee8071b.txt",
+              "urlList": [
+                "https://connectgrowmedia.in/",
+                "https://connectgrowmedia.in/instagram-influencer-marketing.html",
+                "https://connectgrowmedia.in/youtube-influencer-marketing.html",
+                "https://connectgrowmedia.in/meme-marketing.html",
+                "https://connectgrowmedia.in/celebrity-influencer-marketing.html",
+                "https://connectgrowmedia.in/ugc-marketing.html",
+                "https://connectgrowmedia.in/content-creation.html"
+              ]
+            }'
