@@ -2321,3 +2321,53 @@ ul  { list-style: none; }
     font-size: 1.2rem;
   }
 }
+
+/* Insights / Editorial Guide Styles */
+.insight-article { max-width: 820px; }
+.insight-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 1.4rem;
+}
+.insight-article h2 {
+  font-family: var(--font-head);
+  font-size: 1.45rem;
+  font-weight: 800;
+  margin: 2rem 0 0.7rem;
+  letter-spacing: -0.02em;
+}
+.insight-article p,
+.insight-article li {
+  color: #374151;
+  font-size: 0.96rem;
+  line-height: 1.75;
+}
+.insight-article ul { padding-left: 1.2rem; margin: 0.6rem 0 1.2rem; }
+.insight-article li { margin-bottom: 0.45rem; }
+.insight-table-wrap { overflow-x: auto; margin: 1.2rem 0 1.8rem; border-radius: 12px; border: 1px solid var(--border); }
+.insight-table { width: 100%; border-collapse: collapse; background: #fff; font-size: 0.9rem; }
+.insight-table th, .insight-table td { padding: 12px 16px; text-align: left; border-bottom: 1px solid var(--border); }
+.insight-table th { background: #f4f7f8; font-weight: 700; color: var(--text); }
+.insight-links-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 1.4rem;
+}
+.insight-pill-link {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: #fff;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--primary);
+  text-decoration: none;
+  transition: var(--transition);
+}
+.insight-pill-link:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
